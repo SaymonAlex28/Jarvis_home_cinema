@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b26"><meta name="referrer" content="strict-origin-when-cross-origin">
+<title>JARVIS CINEMA ADMIN</title>
+<link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icons/icon-192.png"><link rel="stylesheet" href="./style.css">
+<script defer src="../firebase-config.js"></script><script defer src="../player/catalog.js"></script><script defer src="../shared.js"></script><script defer src="./admin.js"></script>
+</head><body>
+<header class="header"><div class="brand"><img src="./icons/icon-192.png" width="56" height="56" alt=""><div><div class="brand-name">JARVIS <span>CINEMA ADMIN</span></div><div class="brand-sub">Управление кинотеатром</div></div></div><button id="install" class="secondary">Установить</button></header>
+<main>
+<p id="notice" role="status">Подключение…</p>
+<section id="login" hidden class="panel login"><h1>Вход администратора</h1><p>Введите данные учётной записи Firebase Authentication.</p>
+<form id="login-form"><label>Электронная почта<input id="email" type="email" autocomplete="username" required></label><label>Пароль<input id="password" type="password" autocomplete="current-password" required></label><button id="login-submit" class="primary">Войти</button></form></section>
+<section id="dashboard" hidden>
+<div class="admin-heading"><div><h1>Каталог фильмов</h1><p id="account"></p></div><button id="logout" class="secondary" hidden>Выйти</button></div>
+<div class="summary"><div><strong id="total">0</strong><span>Всего</span></div><div><strong id="published">0</strong><span>В кинотеатре</span></div><div><strong id="hidden-count">0</strong><span>Скрыто</span></div></div>
+<div class="toolbar"><button id="add" class="primary mutation">＋ Добавить фильм</button><button id="seed" class="secondary mutation" hidden>Загрузить начальный каталог</button><a class="secondary" href="../player/" target="_blank" rel="noopener">Открыть кинотеатр ↗</a></div>
+<div class="filters"><label>Поиск<input type="search" id="search" placeholder="Название фильма"></label><label>Статус<select id="filter"><option value="all">Все</option><option value="visible">В кинотеатре</option><option value="hidden">Скрытые</option></select></label></div>
+<div id="items" class="items"></div><p id="empty" hidden>Нет подходящих фильмов.</p>
+</section>
+</main>
+<dialog id="editor"><form id="edit-form">
+<div class="dialog-head"><h2 id="editor-title">Добавить фильм</h2><button class="secondary" type="button" id="cancel" aria-label="Закрыть">✕</button></div>
+<label>Ссылка YouTube (или ID)<textarea id="links" rows="3" placeholder="https://www.youtube.com/watch?v=..." required></textarea><small>Для сериала — одна ссылка на каждой строке, до 10 серий.</small></label>
+<div class="toolbar"><button id="preview" type="button" class="secondary">Проверить плеер</button><button id="metadata" type="button" class="secondary" hidden>Получить данные YouTube</button></div>
+<div id="preview-box" hidden><label>Серия<select id="preview-part"></select></label><div class="video" id="preview-video"></div><a id="preview-source" target="_blank" rel="noopener noreferrer">Открыть исходное видео YouTube</a></div>
+<label>Название<input id="title" maxlength="180" required></label>
+<div class="fields"><label>Год<input id="year" type="number" min="1895" max="2100" step="1" required></label><label>Жанр<select id="genre"><option>Комедии</option><option>Мелодрамы</option><option>Боевики</option><option>Приключения</option><option>Детективы</option><option>Военные</option><option>Драмы</option><option>Сериалы</option><option>Документальные</option><option>Семейные</option><option>Другое</option></select></label></div>
+<label>Официальный канал / студия<input id="studio" maxlength="120" required></label>
+<label class="check"><input id="official" type="checkbox" required> Я проверил источник: официальная полная версия, правообладатель разрешает встраивание.</label>
+<label class="check"><input id="hide" type="checkbox"> Скрыть от родителей</label>
+<p id="form-msg" role="status"></p><button class="primary" id="save" type="submit">Сохранить фильм</button>
+</form></dialog>
+<dialog id="confirm"><h2>Удалить фильм?</h2><p id="confirm-text"></p><div class="toolbar"><button class="secondary" id="keep">Отмена</button><button class="danger" id="delete">Удалить</button></div></dialog>
+<dialog id="install-help"><h2>Установка</h2><p>Chrome → ⋮ → Установить приложение или Добавить на главный экран.</p><button class="primary" id="close-help">Понятно</button></dialog>
+<footer>JARVIS CINEMA ADMIN · управление каталогом</footer>
+</body></html>
