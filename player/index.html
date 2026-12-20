@@ -19,7 +19,7 @@
 <body>
 <header class="header">
  <div class="brand"><img src="./icons/icon-192.png" alt="" width="58" height="58"><div><div class="brand-name">JARVIS <span>FAMILY CINEMA</span></div><div class="brand-sub">Семейный кинотеатр</div></div></div>
- <button id="install" class="secondary" type="button">Установить</button>
+ <div class="header-tools"><nav id="ui-language" aria-label="Язык интерфейса"><button type="button" data-lang="ru">RU</button><button type="button" data-lang="uk">UA</button></nav><button id="install" class="secondary" type="button">Установить</button></div>
 </header>
 <main>
  <div id="offline" role="status" hidden>Нет интернета. Подключитесь к сети, чтобы смотреть фильмы.</div>
@@ -28,6 +28,7 @@
   <p id="sync-status" role="status" hidden></p>
   <div id="recent" hidden></div>
   <div class="tools">
+   <div class="audio-row"><span id="audio-label">Язык фильма</span><nav id="audio" aria-label="Язык фильма"></nav></div>
    <nav id="genres" aria-label="Категории фильмов"></nav>
    <label class="search"><span aria-hidden="true">⌕</span><input id="query" type="search" placeholder="Найти фильм" aria-label="Найти фильм" autocomplete="off"></label>
   </div>
@@ -44,7 +45,7 @@
   <div class="player-actions">
     <button id="toggle" type="button" class="primary" disabled>▶︎ Воспроизвести</button>
     <button id="restart" type="button" class="secondary" disabled>С начала</button>
-    <button id="next" type="button" class="secondary" hidden>Следующая серия ›</button>
+    <button id="next" type="button" class="secondary" hidden>Следующая часть ›</button>
     <a id="source" class="secondary" target="_blank" rel="noopener noreferrer">Открыть в YouTube</a>
   </div>
   <p class="hint">Для полного экрана нажмите значок ⛶ в самом видеоплеере. Если фильм не начался, нажмите ▶︎ в плеере.</p>

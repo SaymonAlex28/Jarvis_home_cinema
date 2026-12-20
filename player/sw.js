@@ -1,4 +1,4 @@
-const CACHE='jarvis-family-player-v2.0';
+const CACHE='jarvis-family-player-v2.1';
 const FILES=['./','./index.html','../firebase-config.js','../shared.js','../firebase-bridge.js','./style.css','./catalog.js','./app.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./thumbs/4GskjSBw9lA.jpg','./thumbs/7ICl3sPny94.jpg','./thumbs/8KYUSLtXJyo.jpg','./thumbs/8tJPKSz6Gaw.jpg','./thumbs/9rdmVRxrdQg.jpg','./thumbs/CLjLLHDUiiA.jpg','./thumbs/DZHXRy-FTuM.jpg','./thumbs/Fn4drQXNd6U.jpg','./thumbs/L9HATyYkZLs.jpg','./thumbs/M9cGHdVbNXI.jpg','./thumbs/TQ8onQu5QKY.jpg','./thumbs/X7GuhjGZ-xs.jpg','./thumbs/Xqsa4u00GXM.jpg','./thumbs/hR-1QGMK75c.jpg','./thumbs/kUNy3NrxZAc.jpg','./thumbs/uUVd9j543s8.jpg','./thumbs/v2nrFBSPHgg.jpg','./thumbs/vcGC2JDh-pc.jpg'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('jarvis-family-player-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
