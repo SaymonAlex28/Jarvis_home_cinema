@@ -14,8 +14,8 @@
 <section id="dashboard" hidden>
 <div class="admin-heading"><div><h1>Каталог фильмов</h1><p id="account"></p></div><button id="logout" class="secondary" hidden>Выйти</button></div>
 <div class="summary"><div><strong id="total">0</strong><span>Всего</span></div><div><strong id="published">0</strong><span>В кинотеатре</span></div><div><strong id="hidden-count">0</strong><span>Скрыто</span></div></div>
-<div class="toolbar"><button id="add" class="primary mutation">＋ Добавить фильм</button><button id="seed" class="secondary mutation" hidden>Загрузить начальный каталог</button><a class="secondary" href="../player/" target="_blank" rel="noopener">Открыть кинотеатр ↗</a></div>
-<div class="filters"><label>Поиск<input type="search" id="search" placeholder="Название фильма"></label><label>Статус<select id="filter"><option value="all">Все</option><option value="visible">В кинотеатре</option><option value="hidden">Скрытые</option></select></label></div>
+<div class="toolbar"><button id="add" class="primary mutation">＋ Добавить фильм</button><button id="seed" class="secondary mutation" hidden>Загрузить начальный каталог</button><button id="collection" class="secondary mutation" hidden>Добавить подборку v2.1</button><a class="secondary" href="../player/" target="_blank" rel="noopener">Открыть кинотеатр ↗</a></div>
+<div class="filters"><label>Поиск<input type="search" id="search" placeholder="Название фильма"></label><label>Статус<select id="filter"><option value="all">Все</option><option value="visible">В кинотеатре</option><option value="hidden">Скрытые</option></select></label><label>Язык видео<select id="audio-filter"><option value="all">Все языки</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="unknown">Не указан</option><option value="other">Другой</option></select></label></div>
 <div id="items" class="items"></div><p id="empty" hidden>Нет подходящих фильмов.</p>
 </section>
 </main>
@@ -25,7 +25,8 @@
 <div class="toolbar"><button id="preview" type="button" class="secondary">Проверить плеер</button><button id="metadata" type="button" class="secondary" hidden>Получить данные YouTube</button></div>
 <div id="preview-box" hidden><label>Серия<select id="preview-part"></select></label><div class="video" id="preview-video"></div><a id="preview-source" target="_blank" rel="noopener noreferrer">Открыть исходное видео YouTube</a></div>
 <label>Название<input id="title" maxlength="180" required></label>
-<div class="fields"><label>Год<input id="year" type="number" min="1895" max="2100" step="1" required></label><label>Жанр<select id="genre"><option>Комедии</option><option>Мелодрамы</option><option>Боевики</option><option>Приключения</option><option>Детективы</option><option>Военные</option><option>Драмы</option><option>Сериалы</option><option>Документальные</option><option>Семейные</option><option>Другое</option></select></label></div>
+<div class="fields"><label>Год<input id="year" type="number" min="1895" max="2100" step="1" placeholder="Не указан"></label><label>Жанр<select id="genre"><option>Комедии</option><option>Мелодрамы</option><option>Боевики</option><option>Приключения</option><option>Детективы</option><option>Военные</option><option>Драмы</option><option>Сериалы</option><option>Документальные</option><option>Семейные</option><option>Фантастика</option><option>Другое</option></select></label></div>
+<div class="fields"><label>Язык видео<select id="language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="other">Другой</option><option value="unknown">Не указан</option></select></label><label>Формат<select id="kind"><option value="film">Фильм</option><option value="series">Сериал</option></select></label></div>
 <label>Официальный канал / студия<input id="studio" maxlength="120" required></label>
 <label class="check"><input id="official" type="checkbox" required> Я проверил источник: официальная полная версия, правообладатель разрешает встраивание.</label>
 <label class="check"><input id="hide" type="checkbox"> Скрыть от родителей</label>

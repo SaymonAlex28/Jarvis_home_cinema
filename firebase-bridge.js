@@ -25,7 +25,12 @@ export async function importSeed(){
  requireAdmin();const movies=window.JFC.seed();
  const res=await runTransaction(ref(db,base),old=>{
   if(old?.private?.initialized||old?.public?.initialized)return;
-  return {private:{initialized:true,movies},public:{initialized:true,movies}};
+  return {private:{initialized:true,collectionV21:true,movies},public:{initialized:true,movies}};
  },{applyLocally:false});
+ return res.committed;
+}
+export async function importCollection(){
+ requireAdmin();
+ const res=await runTransaction(ref(db,base),old=>window.JFC.mergeCollection(old),{applyLocally:false});
  return res.committed;
 }
