@@ -6,15 +6,15 @@
 <meta name="theme-color" content="#101b26">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Семейный кинотеатр: любимые фильмы из официальных источников.">
-<link rel="manifest" href="./manifest.webmanifest">
+<link rel="manifest" href="./manifest.webmanifest?v=2.4">
 <link rel="icon" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./style.css?v=2.4">
 <title>JARVIS FAMILY CINEMA</title>
 <script defer src="../firebase-config.js"></script>
 <script defer src="./catalog.js"></script>
-<script defer src="../shared.js"></script>
-<script defer src="./app.js"></script>
+<script defer src="../shared.js?v=2.4"></script><script defer src="../media.js?v=2.4"></script>
+<script defer src="./app.js?v=2.4"></script>
 </head>
 <body>
 <header class="header">
@@ -51,7 +51,7 @@
   <p class="hint">Для полного экрана нажмите значок ⛶ в самом видеоплеере. Если фильм не начался, нажмите ▶︎ в плеере.</p>
  </section>
 </main>
-<footer>Фильмы воспроизводятся официальным плеером YouTube. Для просмотра нужен интернет.</footer>
+<footer>Фильмы воспроизводятся из разрешённых источников. Для просмотра нужен интернет.</footer>
 <dialog id="install-help"><h2>Установить кинотеатр</h2><p>Откройте эту страницу в Google Chrome на планшете. Нажмите ⋮ в правом верхнем углу, затем «Установить приложение» или «Добавить на главный экран».</p><button id="close-help" class="primary">Понятно</button></dialog>
 </body>
 </html>

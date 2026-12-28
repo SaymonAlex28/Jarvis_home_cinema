@@ -34,3 +34,16 @@ export async function importCollection(){
  const res=await runTransaction(ref(db,base),old=>window.JFC.mergeCollection(old),{applyLocally:false});
  return res.committed;
 }
+
+export async function importMovies(rows,hide){
+ requireAdmin();let result;
+ const res=await runTransaction(ref(db,base),old=>{
+  result=window.JFC.mergeImport(old,rows,hide);
+  // When the local cache has not loaded the server value yet, returning
+  // undefined would abort immediately. Returning the unchanged value lets
+  // Firebase compare-and-retry against the actual server state.
+  return result.data??old;
+ },{applyLocally:false});
+ if(!res.committed)throw Error('Импорт отменён. Попробуйте ещё раз.');
+ return {added:result.added,duplicates:result.duplicates,invalid:result.invalid};
+}

@@ -8,3 +8,15 @@ main{max-width:1240px;margin:auto;padding:28px 20px 46px}h1{font-size:clamp(29px
 @media(max-width:720px){.admin-card{grid-template-columns:96px 1fr;gap:11px}.admin-card .actions{grid-column:1/-1}.admin-card .actions button{flex:1 1 0}.admin-card h3{font-size:19px}.summary>div{padding:10px}.summary strong{font-size:26px}.summary span{font-size:13px}.filters{grid-template-columns:1fr}.admin-heading h1{font-size:30px}.header .brand-name{font-size:17px}.toolbar{gap:8px}.toolbar>*{font-size:17px}.panel{padding:18px}}
 
 @media(min-width:721px){.filters{grid-template-columns:2fr 1fr 1fr}}
+
+.video video{display:block;width:100%;height:100%;background:#000;object-fit:contain}
+
+/* Bulk import uses the existing dialog and button styles. */
+.import-file input{width:100%;max-width:100%;padding:10px}
+.import-rows{max-height:32vh;overflow:auto;border:1px solid #3a515c;border-radius:12px;margin:10px 0}
+.import-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:12px;border-bottom:1px solid #30434b}
+.import-row:last-child{border-bottom:0}.import-row>div{min-width:0;overflow-wrap:anywhere}
+.import-row small{display:block;font-size:.85rem;color:var(--muted,#bacbd2);margin-top:4px}
+.import-link{display:inline-block;margin-top:4px;font-size:.85rem;color:#83d9ca}
+.import-state{font-size:.8rem;white-space:nowrap;padding:4px 7px;border-radius:6px;background:#253740}
+.import-state.new{color:#9ff4c9}.import-state.duplicate{color:#edcf94}.import-state.invalid,#import-msg{color:#ffb0a9}
